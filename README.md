@@ -2,7 +2,11 @@
 
 > *"Akışın içindeyken ölçmezsin, yaşarsın. Bir adım geri çekildiğinde ise yaşadıkların bir çerçeveye dönüşür."*
 
-**HabTrack**, alışkanlık takibini mekanik bir "görev muhasebesi" veya "zincir kırmama stresi" olmaktan çıkarıp, bilinçli bir yaşam ve odak deneyimine (**Experiencia**) dönüştürmek için tasarlanmış iki katmanlı, yerel-öncelikli (*local-first*) bir kişisel enstrümandır.
+**HabTrack**, alışkanlık takibini **immersion first** prensibiyle birleştiren, bilinçli bir yaşam ve odak deneyimine (**Experiencia**) dönüştürmek için tasarlanmış iki katmanlı, yerel-öncelikli bir kişisel uygulamadır.
+
+
+<img src="design/screenshots/flow_dark.jpeg" alt="Flow Dark" width="300"> ; <img src="design/screenshots/flow_light.jpeg" alt="Flow Light" width="300">
+
 
 ---
 
@@ -21,8 +25,12 @@
 ### `Frame` — *Bütünün İzi (Gözlem & Kurgulama)*
 Akış tek başına bırakılırsa uçucudur; **Frame** ise o akışı uzayda görünür kılan ve haftalık ritmi şekillendiren kadrajdır. *Flow* içinde yaşanan her eylem, *Frame* katmanında 5 kutuplu beşgen bir rezonans alanına ve karanlık uzay içinde parlayan kuantum enerji yörüngelerine dönüşür. Yeni görev oluşturma ve haftalık akış planlama yalnızca bu sakin gözlem katmanında yapılır.
 
+<img src="design/screenshots/frame_heat_dark.jpeg" alt="Frame Heat Dark" width="300"> ; <img src="design/screenshots/frame_heat_light.jpeg" alt="Frame Heat Light" width="300">
+
 ### `Experiencia` — *Sayıların Ötesindeki Deneyim*
 Bir gün yalnızca tamamlanma yüzdesinden ibaret değildir. Seçilen ses frekansı, odaklanılan dakikaların derinliği, beş yaşam ekseni arasındaki simetri ve gün sonunda bırakılan tek bir cümle bir araya geldiğinde **Experiencia** oluşur.
+
+<img src="design/screenshots/Frame_energy_dark.jpeg" alt="Frame Energy Dark" width="300"> ; <img src="design/screenshots/frmae_energy_light.jpeg" alt="Frame Energy Light" width="300">
 
 ---
 
