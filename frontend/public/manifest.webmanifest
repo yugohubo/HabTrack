@@ -1,27 +1,28 @@
 {
-  "name": "HabTrack — Noir Kinetic Habit & Focus System",
+  "name": "HabTrack — Experiencia",
   "short_name": "HabTrack",
-  "description": "Noir Kinetic Minimalism habit checklist, concentric focus timer, and monochrome telemetry.",
-  "start_url": "/",
+  "description": "Noir Kinetic Minimalism habit & deep-focus instrument (Flow · Frame · Experiencia).",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#050507",
   "theme_color": "#050507",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
