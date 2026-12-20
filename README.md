@@ -4,6 +4,8 @@
 
 **HabTrack**, alışkanlık takibini **immersion first** prensibiyle birleştiren, bilinçli bir yaşam ve odak deneyimine (**Experiencia**) dönüştürmek için tasarlanmış iki katmanlı, yerel-öncelikli bir kişisel uygulamadır.
 
+Deneyim için: https://yugohubo.github.io/HabTrack/
+
 
 <img src="design/screenshots/flow_dark.jpeg" alt="Flow Dark" width="300"> ; <img src="design/screenshots/flow_light.jpeg" alt="Flow Light" width="300">
 
