@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Architectural Swiss Crosshairs -->
+    <path
+        android:pathData="M54,16 L54,92 M16,54 L92,54"
+        android:strokeWidth="0.75"
+        android:strokeColor="#2E2E3D" />
+
+    <!-- Subtle Framing Brackets (Noir Studio Signature) -->
+    <path
+        android:pathData="M24,31 L24,24 L31,24 M77,24 L84,24 L84,31 M84,77 L84,84 L77,84 M31,84 L24,84 L24,77"
+        android:strokeWidth="0.85"
+        android:strokeColor="#48485E"
+        android:fillColor="#00000000" />
+
+    <!-- Outer Base Orbit (r = 27.5) -->
+    <path
+        android:pathData="M54,26.5 A27.5,27.5 0 1,1 54,81.5 A27.5,27.5 0 1,1 54,26.5"
+        android:strokeWidth="0.85"
+        android:strokeColor="#3E3E52"
+        android:fillColor="#00000000" />
+
+    <!-- Outer Luminous Kinetic Sweep (-45 deg to +115 deg) -->
+    <path
+        android:pathData="M73.45,34.55 A27.5,27.5 0 0,1 42.38,78.92"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFFF"
+        android:fillColor="#00000000" />
+
+    <!-- Mid Base Orbit (r = 20.5) -->
+    <path
+        android:pathData="M54,33.5 A20.5,20.5 0 1,1 54,74.5 A20.5,20.5 0 1,1 54,33.5"
+        android:strokeWidth="0.8"
+        android:strokeColor="#363648"
+        android:fillColor="#00000000" />
+
+    <!-- Mid Counter-Orbital Sweep (+135 deg to +305 deg) -->
+    <path
+        android:pathData="M39.50,68.50 A20.5,20.5 0 0,1 65.76,37.21"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#D4D4E6"
+        android:fillColor="#00000000" />
+
+    <!-- Inner Portal Ring (r = 13.5) -->
+    <path
+        android:pathData="M54,40.5 A13.5,13.5 0 1,1 54,67.5 A13.5,13.5 0 1,1 54,40.5"
+        android:strokeWidth="1.65"
+        android:strokeColor="#FFFFFF"
+        android:fillColor="#00000000" />
+
+    <!-- Inner Micro Ring (r = 7.2) -->
+    <path
+        android:pathData="M54,46.8 A7.2,7.2 0 1,1 54,61.2 A7.2,7.2 0 1,1 54,46.8"
+        android:strokeWidth="0.85"
+        android:strokeColor="#8E8EA8"
+        android:fillColor="#00000000" />
+
+    <!-- Center Precision Core -->
+    <path
+        android:pathData="M54,51.6 A2.4,2.4 0 1,1 54,56.4 A2.4,2.4 0 1,1 54,51.6"
+        android:fillColor="#FFFFFF" />
+</vector>

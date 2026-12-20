@@ -1,0 +1,46 @@
+# =========================================================
+# HABTRACK (Experiencia) — Git Sınır & Güvenlik Kalkanı
+# =========================================================
+
+# 1. Kriptografik İmza Anahtarları & Sırlar (ASLA GIT'E GİRMEZ)
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+frontend/android/keystore/
+.env
+.env.*
+
+# 2. Üretilen APK / AAB İkilileri (GitHub Releases bölümüne yüklenir, kod ağacına değil)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# 3. Node / Vite Derleme & Önbellek Çıktıları
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+*.tsbuildinfo
+frontend/tsconfig.tsbuildinfo
+
+# 4. Android / Gradle / Capacitor Üretilen Dosyalar
+.gradle/
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+frontend/android/capacitor-cordova-android-plugins/
+
+# 5. IDE & İşletim Sistemi Geçici Dosyaları
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

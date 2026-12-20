@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#050507"/>
+  <!-- Architectural Swiss Crosshairs -->
+  <line x1="256" y1="36" x2="256" y2="476" stroke="#222230" stroke-width="3"/>
+  <line x1="36" y1="256" x2="476" y2="256" stroke="#222230" stroke-width="3"/>
+  <!-- Framing Brackets -->
+  <path d="M64 104V64H104M408 64H448V104M448 408V448H408M104 448H64V408" stroke="#3E3E52" stroke-width="3.5"/>
+  <!-- Outer Orbit & Kinetic Sweep -->
+  <circle cx="256" cy="256" r="168" stroke="#363648" stroke-width="3.5"/>
+  <path d="M374.8 137.2 A168 168 0 0 1 185.0 408.3" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <!-- Mid Orbit & Counter Sweep -->
+  <circle cx="256" cy="256" r="124" stroke="#2E2E3E" stroke-width="3"/>
+  <path d="M168.3 343.7 A124 124 0 0 1 327.1 154.4" stroke="#D4D4E6" stroke-width="8" stroke-linecap="round"/>
+  <!-- Inner Focus Portal -->
+  <circle cx="256" cy="256" r="82" stroke="#FFFFFF" stroke-width="9"/>
+  <circle cx="256" cy="256" r="44" stroke="#8A8AA4" stroke-width="4"/>
+  <!-- Precision Core -->
+  <circle cx="256" cy="256" r="14" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabTrack — Dark Techno Deep Focus & Habit Tracker</title>
+  <style>
+    :root {
+      --bg: #06070b;
+      --surface: #0e1018;
+      --surface-elevated: #151824;
+      --surface-hover: #1a1e2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f1f5f9;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --danger: #f43f5e;
+      --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(34, 211, 238, 0.11), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 40px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    .pulse-dot.locked {
+      background: var(--violet);
+      box-shadow: 0 0 16px var(--violet);
+      animation: pulseGlow 0.94s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-elevated);
+    }
+
+    /* Card base */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Focus Deck (Dark Techno Lock-In) */
+    .focus-deck {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0e1019 0%, #121022 100%);
+      border-color: rgba(168, 85, 247, 0.22);
+    }
+
+    .focus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .focus-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .preset-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .preset-btn.active {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: rgba(168, 85, 247, 0.55);
+      color: #e9d5ff;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-family: var(--mono);
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1;
+      text-shadow: 0 0 24px rgba(168, 85, 247, 0.28);
+    }
+
+    .visualizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 36px;
+      padding: 4px 0;
+    }
+
+    .viz-bar {
+      width: 4px;
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet));
+      opacity: 0.35;
+      transition: height 0.14s ease, opacity 0.2s ease;
+    }
+
+    .visualizer.active .viz-bar {
+      opacity: 0.95;
+    }
+
+    .focus-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--violet), #6366f1);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .primary-btn.running {
+      background: linear-gradient(90deg, #0891b2, var(--cyan));
+      color: #041016;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .audio-btn.on {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--cyan);
+    }
+
+    /* Progress & Telemetry */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .progress-stats {
+      color: var(--text-dim);
+    }
+
+    .progress-percent {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--cyan), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+    }
+
+    /* Add Habit Form */
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .habit-input {
+      flex: 1;
+      min-width: 180px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .habit-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .habit-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .category-select {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: rgba(34, 211, 238, 0.24);
+      color: #ffffff;
+    }
+
+    /* Habit List */
+    .habit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .habit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 10px 6px 6px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .habit-row:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .habit-row.done {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .habit-toggle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 6px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .check-orb {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: transparent;
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s ease;
+    }
+
+    .habit-row.done .check-orb {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #04130d;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+
+    .habit-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .habit-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .habit-row.done .habit-name {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    .habit-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .cat-pill {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .streak-tag {
+      color: var(--cyan);
+    }
+
+    .delete-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .delete-btn:hover {
+      color: var(--danger);
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .celebration {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+      display: none;
+    }
+
+    .celebration.visible {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #181c2c;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span id="pulse-dot" class="pulse-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">HabTrack</h1>
+        <span class="brand-tag">v0.2 // FLOW</span>
+      </div>
+      <button id="new-day-btn" type="button" class="ghost-btn">Yeni Gün</button>
+    </header>
+
+    <!-- Dark Techno Focus / Lock-In Deck -->
+    <section class="panel focus-deck" aria-label="Derin Odak Oturumu">
+      <div class="focus-top">
+        <span class="focus-label">DARK TECHNO // LOCK-IN OTURUMU</span>
+        <div class="preset-group" role="group" aria-label="Süre seçimi">
+          <button type="button" class="preset-btn" data-minutes="25">25d</button>
+          <button type="button" class="preset-btn" data-minutes="45">45d</button>
+          <button type="button" class="preset-btn active" data-minutes="60">60d • Molasız</button>
+        </div>
+      </div>
+
+      <div class="timer-row">
+        <div id="timer-display" class="timer-display">60:00</div>
+        <div id="visualizer" class="visualizer" aria-hidden="true">
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+        </div>
+      </div>
+
+      <div class="focus-actions">
+        <button id="timer-toggle-btn" type="button" class="primary-btn">Lock In Başlat</button>
+        <button id="timer-reset-btn" type="button" class="ghost-btn">Sıfırla</button>
+        <button id="audio-toggle-btn" type="button" class="audio-btn" aria-pressed="false">
+          <span id="audio-icon">♪</span>
+          <span id="audio-label">Pulse Kapalı</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Daily Habits Deck -->
+    <section class="panel" aria-label="Günlük Alışkanlıklar">
+      <div class="progress-header">
+        <span id="progress-text" class="progress-stats">0 / 4 tamamlandı</span>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <form id="add-habit-form" class="add-form">
+        <input
+          id="habit-input"
+          type="text"
+          class="habit-input"
+          placeholder="Yeni alışkanlık ekle..."
+          maxlength="80"
+          autocomplete="off"
+        />
+        <select id="category-select" class="category-select" aria-label="Kategori">
+          <option value="DERİN ÇALIŞMA">Derin Çalışma</option>
+          <option value="ÜRETİM">Üretim</option>
+          <option value="ZİHİN">Zihin</option>
+          <option value="BEDEN">Beden</option>
+        </select>
+        <button type="submit" class="add-btn">+ Ekle</button>
+      </form>
+
+      <ul id="habit-list" class="habit-list"></ul>
+
+      <p id="celebration" class="celebration" aria-live="polite">
+        TAM AKIŞ // BUGÜNÜN TÜM ALIŞKANLIKLARI KİLİTLENDİ
+      </p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // --- 1. STATE & STORAGE ---
+    const STORAGE_KEY = "habtrack_v02_state";
+
+    const DEFAULT_HABITS = [
+      { id: 1, name: "60 dk molasız derin çalışma (Lock-In)", category: "DERİN ÇALIŞMA", done: false, streak: 1 },
+      { id: 2, name: "HabTrack projesi için 1 geliştirme adımı at", category: "ÜRETİM", done: false, streak: 1 },
+      { id: 3, name: "Günün önceliklerini 5 dakikada netleştir", category: "ZİHİN", done: false, streak: 2 },
+      { id: 4, name: "Su iç ve hareket molası ver", category: "BEDEN", done: false, streak: 3 }
+    ];
+
+    function loadHabits() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_HABITS.map((h) => ({ ...h }));
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) {
+        // Fallback if storage is unavailable
+      }
+      return DEFAULT_HABITS.map((h) => ({ ...h }));
+    }
+
+    function saveHabits() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+      } catch (e) {
+        // Ignore storage restrictions in sandbox
+      }
+    }
+
+    let habits = loadHabits();
+
+    // --- 2. DOM REFERENCES ---
+    const habitListEl = document.getElementById("habit-list");
+    const progressTextEl = document.getElementById("progress-text");
+    const progressPercentEl = document.getElementById("progress-percent");
+    const progressFillEl = document.getElementById("progress-fill");
+    const celebrationEl = document.getElementById("celebration");
+    const addFormEl = document.getElementById("add-habit-form");
+    const habitInputEl = document.getElementById("habit-input");
+    const categorySelectEl = document.getElementById("category-select");
+    const newDayBtn = document.getElementById("new-day-btn");
+    const toastEl = document.getElementById("toast");
+
+    const pulseDotEl = document.getElementById("pulse-dot");
+    const timerDisplayEl = document.getElementById("timer-display");
+    const timerToggleBtn = document.getElementById("timer-toggle-btn");
+    const timerResetBtn = document.getElementById("timer-reset-btn");
+    const audioToggleBtn = document.getElementById("audio-toggle-btn");
+    const audioLabelEl = document.getElementById("audio-label");
+    const visualizerEl = document.getElementById("visualizer");
+    const vizBars = Array.from(visualizerEl.querySelectorAll(".viz-bar"));
+    const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
+
+    // --- 3. TOAST FEEDBACK ---
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    // --- 4. HABIT RENDER & ACTIONS ---
+    function renderHabits() {
+      habitListEl.innerHTML = "";
+
+      if (habits.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty-state";
+        empty.textContent = "Henüz alışkanlık yok. Yukarıdan ilk hedefini ekle.";
+        habitListEl.appendChild(empty);
+      } else {
+        habits.forEach((habit) => {
+          const li = document.createElement("li");
+          li.className = habit.done ? "habit-row done" : "habit-row";
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "habit-toggle";
+          toggleBtn.setAttribute("aria-pressed", String(habit.done));
+
+          const orb = document.createElement("span");
+          orb.className = "check-orb";
+          orb.setAttribute("aria-hidden", "true");
+          orb.textContent = "✓";
+
+          const info = document.createElement("span");
+          info.className = "habit-info";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "habit-name";
+          nameSpan.textContent = habit.name;
+
+          const meta = document.createElement("span");
+          meta.className = "habit-meta";
+
+          const catPill = document.createElement("span");
+          catPill.className = "cat-pill";
+          catPill.textContent = habit.category || "GENEL";
+
+          const streakSpan = document.createElement("span");
+          streakSpan.className = "streak-tag";
+          streakSpan.textContent = `SERİ: ${habit.streak || 0} GÜN`;
+
+          meta.appendChild(catPill);
+          meta.appendChild(streakSpan);
+          info.appendChild(nameSpan);
+          info.appendChild(meta);
+
+          toggleBtn.appendChild(orb);
+          toggleBtn.appendChild(info);
+
+          toggleBtn.addEventListener("click", () => {
+            habit.done = !habit.done;
+            habit.streak = habit.done
+              ? (habit.streak || 0) + 1
+              : Math.max(0, (habit.streak || 1) - 1);
+            saveHabits();
+            renderHabits();
+            playClickBlip(habit.done);
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "delete-btn";
+          delBtn.setAttribute("aria-label", `${habit.name} alışkanlığını sil`);
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            habits = habits.filter((h) => h.id !== habit.id);
+            saveHabits();
+            renderHabits();
+            showToast("Alışkanlık kaldırıldı");
+          });
+
+          li.appendChild(toggleBtn);
+          li.appendChild(delBtn);
+          habitListEl.appendChild(li);
+        });
+      }
+
+      const total = habits.length;
+      const completed = habits.filter((h) => h.done).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      progressTextEl.textContent = `${completed} / ${total} tamamlandı`;
+      progressPercentEl.textContent = `${percent}%`;
+      progressFillEl.style.width = `${percent}%`;
+
+      if (total > 0 && completed === total) {
+        celebrationEl.classList.add("visible");
+      } else {
+        celebrationEl.classList.remove("visible");
+      }
+    }
+
+    addFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = habitInputEl.value.trim();
+      if (!text) return;
+
+      habits.unshift({
+        id: Date.now(),
+        name: text,
+        category: categorySelectEl.value,
+        done: false,
+        streak: 0
+      });
+
+      habitInputEl.value = "";
+      saveHabits();
+      renderHabits();
+      showToast("Yeni alışkanlık eklendi");
+    });
+
+    newDayBtn.addEventListener("click", () => {
+      habits = habits.map((h) => ({ ...h, done: false }));
+      saveHabits();
+      renderHabits();
+      showToast("Yeni gün başlatıldı — seriler korundu");
+    });
+
+    // --- 5. DARK TECHNO LOCK-IN TIMER & VISUALIZER ---
+    let selectedMinutes = 60;
+    let remainingSeconds = selectedMinutes * 60;
+    let timerInterval = null;
+    let vizInterval = null;
+    let isRunning = false;
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplayEl.textContent = formatTime(remainingSeconds);
+      timerToggleBtn.textContent = isRunning ? "Duraklat" : "Lock In Başlat";
+      timerToggleBtn.classList.toggle("running", isRunning);
+      pulseDotEl.classList.toggle("locked", isRunning || audioOn);
+      visualizerEl.classList.toggle("active", isRunning || audioOn);
+    }
+
+    function animateViz(intense) {
+      vizBars.forEach((bar, idx) => {
+        const base = intense ? 12 : 6;
+        const spread = intense ? 24 : 16;
+        const wave = Math.sin(Date.now() / 220 + idx * 0.7) * 0.5 + 0.5;
+        const height = Math.round(base + wave * spread * (0.55 + Math.random() * 0.45));
+        bar.style.height = `${height}px`;
+      });
+    }
+
+    function resetViz() {
+      vizBars.forEach((bar) => {
+        bar.style.height = "8px";
+      });
+    }
+
+    function syncVisualizerLoop() {
+      if (vizInterval) {
+        clearInterval(vizInterval);
+        vizInterval = null;
+      }
+      if (isRunning || audioOn) {
+        vizInterval = setInterval(() => animateViz(audioOn), 160);
+      } else {
+        resetViz();
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isRunning = false;
+      updateTimerUI();
+      syncVisualizerLoop();
+    }
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (isRunning) {
+        stopTimer();
+      } else {
+        if (remainingSeconds <= 0) {
+          remainingSeconds = selectedMinutes * 60;
+        }
+        isRunning = true;
+        updateTimerUI();
+        syncVisualizerLoop();
+        timerInterval = setInterval(() => {
+          remainingSeconds -= 1;
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            stopTimer();
+            showToast("Lock-In oturumu tamamlandı!");
+          } else {
+            timerDisplayEl.textContent = formatTime(remainingSeconds);
+          }
+        }, 1000);
+      }
+    });
+
+    timerResetBtn.addEventListener("click", () => {
+      stopTimer();
+      remainingSeconds = selectedMinutes * 60;
+      updateTimerUI();
+      showToast("Sayaç sıfırlandı");
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMinutes = Number(btn.dataset.minutes) || 60;
+        stopTimer();
+        remainingSeconds = selectedMinutes * 60;
+        updateTimerUI();
+      });
+    });
+
+    // --- 6. OPTIONAL MINIMAL DARK TECHNO PULSE (WEB AUDIO API) ---
+    let audioCtx = null;
+    let audioOn = false;
+    let beatInterval = null;
+    let stepIndex = 0;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioCtx = new AudioCtx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playClickBlip(isDone) {
+      if (!audioOn || !audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(isDone ? 520 : 280, now);
+        osc.frequency.exponentialRampToValueAtTime(isDone ? 780 : 190, now + 0.08);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function triggerTechnoStep() {
+      if (!audioCtx || !audioOn) return;
+      const now = audioCtx.currentTime;
+
+      // Deep dark kick on every quarter beat (step 0, 2, 4, 6)
+      if (stepIndex % 2 === 0) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(115, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+
+      // Subtle dark off-beat sub-pulse (step 1, 3, 5, 7)
+      if (stepIndex % 2 === 1) {
+        const sub = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        sub.type = "sawtooth";
+        sub.frequency.setValueAtTime(stepIndex === 7 ? 65.41 : 55.0, now);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(240, now);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        sub.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        sub.start(now);
+        sub.stop(now + 0.15);
+      }
+
+      stepIndex = (stepIndex + 1) % 8;
+    }
+
+    audioToggleBtn.addEventListener("click", () => {
+      ensureAudioContext();
+      audioOn = !audioOn;
+      audioToggleBtn.classList.toggle("on", audioOn);
+      audioToggleBtn.setAttribute("aria-pressed", String(audioOn));
+      audioLabelEl.textContent = audioOn ? "128 BPM Pulse" : "Pulse Kapalı";
+
+      if (beatInterval) {
+        clearInterval(beatInterval);
+        beatInterval = null;
+      }
+
+      if (audioOn && audioCtx) {
+        stepIndex = 0;
+        triggerTechnoStep();
+        // 128 BPM eighth-note pulse (~234ms)
+        beatInterval = setInterval(triggerTechnoStep, 234);
+        showToast("128 BPM Dark Pulse aktif");
+      } else {
+        showToast("Pulse kapatıldı");
+      }
+
+      updateTimerUI();
+      syncVisualizerLoop();
+    });
+
+    // Initial render
+    renderHabits();
+    updateTimerUI();
+  </script>
+</body>
+</html>

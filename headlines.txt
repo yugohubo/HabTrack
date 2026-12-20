@@ -1,0 +1,166 @@
+# HABTRACK — Saha Testi Notları & Fikirler
+
+## Saha Testi #5 — Kapsamlı Kategorizasyon: Bugfixler, Konuşulacaklar & Fikir Tohumları (14.12.2026)
+
+### 1. Hızlı Bugfixler & Net Düzeltmeler *(Tamamlandı ✓)*
+- [x] **[KRİTİK BUG — Birikimli Görevlerde Bildirime Basınca / Süre Bitince Ekstra Sayaç Binmesi]**
+  - *Çözüm:* `FocusDeck.tsx` içine senkron `activeEndTsRef` + kalıcı `lastCompletedEndTs` mührü, `App.tsx` içine de deterministik `focus-${endTimestamp}` oturum tekillik koruması eklendi. Bildirime basıldığında veya arka plandan dönüldüğünde çoklu yaşam döngüsü olayları (`visibilitychange`, `resume`, `focus`, `pageshow`, `interval`) asla ekstra `+1` üretemez; her sayaç oturumu yalnızca tek bir kez tamamlanır.
+- [x] **[NET DÜZELTME — Odak Başladığında Otomatik Müzik / Frekans Çalmayı Kapat]**
+  - *Çözüm:* `BAŞLA` butonuna basıldığında frekansın kendi kendine devreye girmesi kaldırıldı; ses yalnızca kullanıcı Frekans Kapsülünden bizzat açtığında çalar.
+- [x] **[NET DÜZELTME — Aktif Odak Ataması Varken Başka Göreve Basınca Uyarı]**
+  - *Çözüm:* Halihazırda odağa bağlı bir görev varken başka bir göreve dokunulduğunda mevcut ve yeni görevi karşılaştıran *"Gerçekten odağı değiştirmek istiyor musun?"* Noir onay penceresi eklendi.
+- [x] **[NET DÜZELTME — Kategori Kutucuğu Rengi]**
+  - *Çözüm:* Görevlerin altındaki kategori kutucukları (`cat-tag`) hem `Flow` listesinde hem `Frame` Haftalık Akış Planlayıcıda yaşam eksenlerinin kendi renkleriyle (`DC-01` Mor, `UR-02` Kehribar, `ZH-03` Siyan, `BD-04` Kızıl; Açık ve Koyu tema kontrast uyumlu) boyandı.
+
+### 2. v1.0 Ship Kesimi & Tamamlanan Tasarım Kararları *(17.12.2026 — Tamamlandı ✓)*
+- [x] **[Görevleri Arşivleme Yerine Silebilmek & `Frame` Üzerinden Kolay Silme/Düzenleme]**
+  - *Çözüm:* Görev Ayarları ve doğrudan `Frame -> Haftalık Akış Planlayıcı` satırlarına onaylı kalıcı görev silme (`SİL`) ve tek dokunuşluk düzenleme (`⚙`) eklendi.
+- [x] **[Tüm Görevleri Tüm Günlerden Sırasıyla Çıkarabilmek (`0 Gün / Pasif`)]**
+  - *Çözüm:* En az 1 gün zorunluluğu kaldırıldı (`scheduleDays: []`). Bir görev Pazartesi'den Pazar'a tüm günlerden tek tek çıkarılabilir; 0 gün seçili pasif görevler `Frame` Planlayıcıda görünür kalır ve istenen güne tekrar dahil edilebilir veya silinebilir.
+- [x] **[Yeni Görev Oluşturmayı `Flow`'dan Kaldırıp `Frame` Planlayıcı Altına Taşıma]**
+  - *Çözüm:* `Flow` ekranından görev oluşturma butonu ve formu kaldırıldı (`Flow` saf odak ve uygulama katmanı oldu). `Frame` ekranında `Haftalık Akış Planlayıcı`'nın hemen altına kendi satırının tam ortasında geniş **`+ YENİ GÖREV EKLE`** butonu yerleştirildi.
+- [x] **[Birikimli Görevlerde Hedef Sayı Seçimi (`örn. 3×` → `1/3, 2/3, 3/3`) & `Frame` Etkisi]**
+  - *Çözüm:* Birikimli modda günlük hedef adet seçici (`2×, 3×, 4×, 5×, 8×` ve `− / +` `2..20`) eklendi. `Flow` satırında ve odak barında `0/3, 1/3, 2/3, 3/3` olarak gösterilir; her tekrar günlük `%` çubuğuna, 5-eksen rezonansına ve Kuantum Isı Haritası orbital enerjisine oransal (`count / target` + hedef aşım bonusu) yansır.
+- [x] **[`YARATIM` Yaşam Ekseninin Eklenmesi (5-Kutuplu Beşgen Rezonans)]**
+  - *Çözüm:* `YARATIM` (`YR-03`, zümrüt yeşili `#10E898` / `#047857`) 5. yaşam ekseni olarak eklendi; `Enerji & Rezonans` alanı 5 kutuplu beşgen simetriye yükseltildi.
+- [x] **[`"SERBEST"` İleri Sayan Kronometre — v1 Kapsam Dışı Bırakıldı]**
+  - *Karar:* İçi boş olmaması adına v1.0 sürümüne alınmadı.
+
+### 3. Fikir Tohumları *(Büyük Vizyon & Sonraki Adım Kurguları)*
+- [ ] **[Google Calendar Tarzı `Timeline Çizgisi` & Tut-Yerleştir Bloklar]**
+  - Görev oluşturmayı ve gün kurgusunu geliştirmek için saat/zaman çizgisi (*Timeline*) üzerinde bloklar halinde tut-yerleştir (*drag & drop time-blocking*) kurgusu.
+- [ ] **[Takvim Entegrasyonu (`?`)]**
+  - Harici takvimlerle (Google Calendar vb.) bağlantı olasılığı.
+- [ ] **[Açık Tema (*Light Mode*) Kapsamlı Tasarım Masası]**
+  - Açık temanın UI, renk paleti ve UX açısından daha sonra bütünsel olarak yeniden ele alınması.
+
+---
+
+## Saha Testi #4 — Pazar Çalışması: Otomatik Tamamlama, Drag Rengi & Haftalık/Günlük Planlama (13.12.2026)
+- [x] **[12:18 — Odak süresi bitince bağlı görev otomatik tamamlanmış olmalı & Bildirimde hangi görevi tamamladığın yazmalı]**
+  - *Çözüm:* Sayaç çalışırken bağlı görev değiştiğinde yerel Android alarmı yeni görev adıyla anında yeniden zamanlanıyor (`"Görev & Akış Tamamlandı ✓"` / `"✓ Tamamlandı: {görev}"`). `App.tsx` içindeki React 18 asenkron `setSnapshot` yan etkisi ve arka plan `PARTIAL_WAKE_LOCK` `setTimeout` + `resume` senkronu düzeltilerek süre dolduğu an görevin otomatik tamamlanması garantilendi.
+- [x] **[13:08 Görseli — Basılı tutup yer değiştirme anına getirip bırakınca satır renginin koyu/gri takılı kalması]**
+  - *Çözüm:* `.habit-item:hover` kuralı `@media (hover: hover) and (pointer: fine)` içine alındı ve bırakma anında (`finishDragOrHold`) aktif odak temizlendi.
+- [x] **[14:49 + Ses Kaydı — Haftanın ve Günün Akışını Planlama (`Frame` + Günü Bükmeyen `Flow` Esnekliği)]**
+  - *İnce Ayarlar (13.12):*
+    1. `Frame` sıralaması: **1. Enerji & Rezonans → 2. Isı Haritası → 3. Haftalık Akış Planlayıcı** olarak sadeleştirildi.
+    2. `KpiGrid` (*Aktif Seri, 30G Tutarlılık...*), `StreakTable` (*Seriler*) ve `FrequencyChart` koddan silinmeden yorum satırına (*park*) alındı; o alan ileride anlamlı kişisel gözlemlere ayrılacak.
+    3. `Flow` sayfasındaki `// GÜNLÜK AKIŞ //` başlığı optik olarak tam ortaya hizalandı.
+    4. Isı haritası mor tema seçkisi varsayılan kapalı, `TEMA: OBSIDYEN KOR ▾` butonuyla açılabilir hale getirildi.
+    5. `Frame` içindeki Akış Planlayıcıdan takvim tarihleri kaldırıldı; yalnızca haftanın 7 günü (`PZT..PAZ`) üzerinden saf haftalık döngü olarak sadeleştirildi.
+
+---
+
+## Saha Testi #3 — Gün İçi Bulgular & Düzeltmeler (11.12.2026)
+- [x] **[09:31 — "Hiç bildirim yok alarm dolunca / bildirim işi komple gitmiş"]**
+  - *Kök Neden:* Capacitor 9'un `PluginCall.getDouble("endTimestampMs")` metodu 64-bit JSON `Long` (`Date.now()` > 32-bit `Integer.MAX_VALUE`) değerlerde `null` döndürdüğü için `FlowNativePlugin.startFlow` sessizce reddediliyordu!
+  - *Çözüm:* `extractTimestampMs` yardımcısıyla `Number` (`Long`, `Double`, `Integer`) ve `String` tiplerinin tamamı yakalandı + özel 24dp monokrom durum ikonu (`ic_stat_habtrack.xml`) eklendi.
+- [x] **[08:41 — "Frekans seslerin döngüsü bitince 1sn bekleyip sonra başlıyor (ama seste bozulma yok)"]**
+  - *Kök Neden:* HTML5 `<audio loop>` etiketi döngü sonuna geldiğinde Android `MediaPlayer` başa sararken ~0.5–1sn tampon sıfırlama boşluğu yaratıyordu.
+  - *Çözüm:* Android'de HTML5 `<audio>` tamamen devre dışı bırakılıp `FlowTimerService` içine doğrudan C++/HAL düzeyinde örnek-hassasiyetli halka tampon süren **`NativeGaplessSynth.java` (`AudioTrack` `THREAD_PRIORITY_URGENT_AUDIO`)** yazıldı; masaüstünde de `AudioBufferSourceNode.loop` kullanıldı (**0.000ms döngü boşluğu, 0 bozulma**).
+- [x] **[08:40 — "Görev seçkisi içinde odağa eklemenin kısa bir yolu olmalı / yanlışlıkla görev tamamlama"]**
+  - *Çözüm:* Satır dokunma bölgeleri ayrıldı: Artık **sadece sol kutucuğa** basınca görev tamamlanıyor (yanlışlıkla tamamlama önlendi); **satırın gövdesine** dokununca ise görev tek dokunuşla doğrudan **Odak Çemberine bağlanıyor** (`ODAKTA ◎`) ve yukarı kaydırıyor! Basılı tutma yine sürükle-bırak sıralama, sağ buton ise ayar olarak korundu.
+
+---
+
+## Saha Testi #2 — Gün İçi Zaman Damgalı Notlar & Ses Kaydı (10.12.2026)
+
+### A. Kritik Sistem & Donanım Bulguları ( Kök Nedenleri Tespit Edildi & Çözüldü )
+- [x] **[08:25 / 09:19 / 11:07 / 12:01 / 13:32 / 14:58 — Bildirim & Arka Plan Sorunu]**
+  - *Çözüm:* Yerel Android `FlowAlarmReceiver` (`AlarmManager.setAlarmClock` + `USE_EXACT_ALARM`) ve `FlowTimerService` (`ForegroundService` + kilit ekranı canlı geri sayım `Chronometer` + `stopWithTask="false"`) yazıldı. Doze modundan ve uygulamadan çıkmaktan %100 muaf hale getirildi.
+- [x] **[08:34 — Kulaklıkla Offline Frekanslarda Donma ve Ses Bozulması]**
+  - *Çözüm:* Saf `OscillatorNode` yerine tam faz-sürekli 16-bit Stereo `44.1kHz` `.WAV` tamponu üretip donanım ses hattından (`<audio loop>`) ve `FlowTimerService` medya kilidiyle (`PARTIAL_WAKE_LOCK`) çalan sıfır takılmalı motora geçildi (`synthEngine.ts`).
+- [x] **[10:58 — Arka Plandan Çıkınca Bağlı Görevin (`pairedHabitId`) Kopması]**
+  - *Çözüm:* `pairedHabitId` doğrudan kalıcı sayaç metadatasına (`habtrack_active_timer_v1`) gömüldü; uygulama kapatılıp açılsa bile bağlı görev korunuyor.
+
+### B. Klavye & Akış Arayüzü İyileştirmeleri
+- [x] **[09:56 — Klavyede Sayıdan Sonra Büyük Harf Gelmesi (`"45 dk"` yerine `"45 Dk"`)]**
+  - *Çözüm:* Sayı, boşluk veya sembol girildiği an başlangıç otomatik `Shift` durumu düşecek şekilde `NoirKeyboard.tsx` düzeltildi (`"45 dk"` doğru yazılıyor).
+- [x] **[09:50 — Yeni Görev Oluşturmayı Yukarı Al]**
+  - *Çözüm:* Tek oluşturucu `GÜNLÜK DOKU` üst barına (`+ YENİ GÖREV`) taşındı ve form listenin hemen üstünde açılacak şekilde ayarlandı.
+- [x] **[09:48 — Aynı Görevden Birden Fazla Yapmak (`Additive` / Birikimli Görev)]**
+  - *Çözüm:* Görev oluşturucu ve ayarlara `TEKİL (1×) | BİRİKİMLİ (+×)` modu eklendi. Birikimli görevler tamamlanınca üstü çizilip kapanmaz (`×1, ×2, ×3...` sayacıyla devam eder, `−` ile son tekrar geri alınabilir, `+ GÖREV BAĞLA` listesinde gün boyu aktif kalır ve `Frame` ısı haritasına ek kor enerjisi verir).
+
+### C. Ürün & Konsept Keşifleri (Ses Kaydı + Notlar)
+- [ ] **[12:28 + Ses Kaydı — Görev Atamadan Akışa Girme: `SANDBOX` / Tek Kelimelik Akış İzi]**
+  - *Not:* *"Görev ataması yapmadan da akışa girmek için bir sebep olabilir mi? Sandbox? Misal sandbox kendi yaşam ekseni olabilir, orada geçirdiğin vakit o eksene enerji verir gibi. Analitik: düğümü çözmek."*
+  - *Ses Kaydı Özeti:* *"Akışa giriyorsun ama aklında net bir somut hedefle değil... Yaşam ekseninde herhangi bir kategori seçilebilir olabilir, ya da akış sonuna geldiğin zaman tek kelimeyle özetleyebileceğin bir şey olabilir — ama Frame'de yer alacak bir şey olabilir."*
+- [ ] **[11:11 — `Study guide?`]** *(Bunun neyi çağrıştırdığını konuşacağız)*
+
+---
+
+## Saha Testi #1 (09.12.2026)
+
+## 1. Hızlı Hatalar & Görsel Pürüzler (Bug / UI Fix)
+- [x] [+ GÖREV BAĞLA Listesi] Gün içinde zaten tamamlanmış (işaretlenmiş) görevler odak bağlama listesinden gizlendi ve Android gri sistem menüsü yerine temaya uyumlu özel seçici eklendi.
+- [x] [Açık Tema Basma Kararması] "+ EKLE" / ters butonlar ve görev satırı sağındaki aksiyon butonuna basınca oluşan siyah blok kararması (CSS özgüllük çakışması) düzeltildi.
+- [x] [Çift Oluşturucu Kalabalığı] Üstteki "+ EKLE" kaldırıldı; tek ve yalın alt oluşturucuya ("+ YENİ GÖREV OLUŞTUR") indirildi.
+
+## 2. Klavye & Dokunsal Performans (Kritik)
+- [x] [Klavye Tepki Süresi - ÖNEMLİ] Tüm tuşlar `click` yerine senkron `pointerdown` + canlı tampon motoruna geçirildi (`0ms` anlık basım, bloklamayan titreşim).
+- [x] [Klavye Boyutu] Tuş yüksekliği (`43px` -> `52px`), yazı boyutu ve satır aralıkları başparmak ergonomisine göre büyütüldü.
+
+## 3. UX & Etkileşim Yeniden Kurgusu
+- [x] [Satır Etkileşimi & Sürükle-Bırak] Görev satırının sağındaki buton tek dokunuşluk "Ayar" ikonuna dönüştürüldü; satıra basılı tutmak (`320ms`) canlı sürükle-bırak (`drag & drop`) sıralama oldu.
+- [x] [Sayaç Bitimi Bildirimi] `@capacitor/local-notifications` ile ekran kapalıyken bile tam saniyesinde düşen "Akış tamamlandı" yerel bildirimi eklendi.
+- [x] [Dil & Sublime Terminoloji] `tr.ts` güncellendi ("GÜNLÜK DOKU", "GÖREV", "AKIŞ OLUŞTURUCU").
+- [ ] [Görev Atamadan Akışa Girme / Öz-Disiplin] Kutucuk işaretlemekten bağımsız olarak, sayaçla gerçekten akışa girmenin "olayı" / öz-disiplin karşılığı araştırılıyor.
+- [ ] [Yaşam Ekseni Geliştirmesi — Guidance & Freedom] İlk kalibrasyon sorularıyla varsayılan eksen kurma + ayarların derininde gizli "Kendin Dizayn Et" odası (aşağıda detaylandırıldı).
+- [x] [Odak Üst Paneli & Atmosfer Seçkisi -> Frekans Kapsülü & Akustik Eşik] Çember üstü kaba çekmece kaldırıldı; çember altı tek satır Frekans Kapsülü + alttan yükselen Akustik Eşik (40Hz Gamma, 10Hz Alpha, Derin Doku Brown Noise + temiz isimli Kişisel İstasyonlar) canlıya alındı.
+
+---
+### YAŞAM EKSENLERİ ÜZERİNE HAM DÜŞÜNCE AKIŞI (09.12.2026)
+
+> "Tanımlanabilir eksenler olmalı ama, varsayılan olarak bir temel kurmalıyız. Guidance ve freedom.
+> Çok güzel bir seçenek YÖN B.
+> I am conflicted my friend.
+> Beden Zihin ikilisi ve/veya iki daha eklentisiyle aslında çok sağlam bir temel kuruyor.
+> Dur bakalım. Immersion first. Bu uygulama herşey olmaya çalışmıyor. Bir immersion first uygulaması. Buldum.
+> Uygulama sana sorular soracak ve ona göre bir varsayılan eksen verecek. Ama senin dediğin gibi de değiştirilebilir olmalı.
+> Yani şöyle düşün. Bu çok iyi UX olan uygulamalar, ya da sistemlerin en büyük sorunu ne?
+> Misal Apple. Herşeye onlar karar veriyor. Çok net sınırları var. Oysa ben bu UX'i sunarken ve Apple'ın sunduğu herşeyi sunarken özgürlüğü de vermek istiyorum.
+> Kullanıcı sonra değiştirmek ister istemez o bilir?
+> Buna uygun bir istatistik vardı. Şimdi tam hatırlamıyorum ama nöral ağlar genelde açık patikaları seçerler ve nadiren de olsa yeni patikalar açarlar.
+> Bir düzeni takip ederler yani genelde. Hmm, o halde değiştirilebilir olmalı ama göz önünde olmamalı. Direkt UX'de değil ama özel bir oda olmalı. Misal ayarlar içinde yönetici ayarları gibi bir seçenğin altında kendin dizayn et kısmı olur gibi..."
+
+#### Mimari Özet & Fikir Notları (Carbon)
+1. **Nörobilim & UX Karşılığı (*Açık Patika Yasası*):**
+   - Bahsettiğin olgunun hem nörobilimde hem de UX'te birebir karşılığı var: Beyindeki sinaptik ağlar enerji tasarrufu için miyelinleşmiş **en az dirençli açık patikaları** (*Hebbian pathways / Exploit ~%90-95*) takip eder; yalnızca mevcut patika yetmediğinde maliyet ödeyerek **yeni patika açar** (*Explore ~%5-10*).
+   - UX araştırmalarında da (Jared Spool'un ünlü *Default Effect* çalışması) kullanıcıların **%95'i** iyi tasarlanmış varsayılan ayarları hiç değiştirmez. **Ama kritik sır şudur:** O %5'lik kapının ("Kendin Dizayn Et" odasının) var olduğunu bilmek bile Apple tarzı kapalı sistemlerin yarattığı klostrofobiyi yok eder; günlük ekranı kirletmeden tam özgürlük hissi verir.
+2. **3 Katmanlı "Guidance & Freedom" Eksen Mimarisi:**
+   - **Katman 1 — Sabit Omurga + Kalibrasyon Soruları (Guidance):**
+     `BEDEN` ve `ZİHİN` değişmez insan omurgası olarak kalır. İlk kurulumda (veya yeniden kalibrasyonda) uygulama 2-3 yalın soru sorar *(Örn: "Bu dönem vaktini en çok neyi inşa etmeye harcıyorsun?" / "Günün sonunda seni ne yeniler?")* ve diğer 2 ekseni buna göre otomatik atar *(Örn: `ZANAAT` + `DENGE` veya `ARAŞTIRMA` + `YARATIM`)*. Mekanik `DC-01` kodları kalkar, yerini ince renk kıvılcımları alır.
+   - **Katman 2 — Günlük Ekranda Sıfır Sürtünme (Immersion First):**
+     `Flow` ve `Frame` yüzeyinde hiçbir "eksen düzenle / kalem ikonu / ayar kalabalığı" görünmez. Apple netliğinde, pürüzsüz açık patika akar.
+   - **Katman 3 — Gizli "Mimar Odası / Kendin Dizayn Et" (Freedom):**
+     İleride eklenecek yalın Ayarlar katmanının altında, ilk bakışta bağırmayan derin bir alt odada (**"Sistem Mimarisi -> Eksenleri Kendin Dizayn Et"**) kullanıcı isterse yeni patika açar: 4 kutbun adını, rengini ve başlangıç şablonunu tamamen kendi dönemine göre yeniden yazar; `Frame` sayfasındaki Rezonans alanı da otomatik bu yeni kutuplara uyum sağlar.
+
+---
+ODAK PORTALI / ATMOSFER İçin Ön Tasarım Vizyonum (Haftasonu düşünmen için tohum)
+Görseldeki en büyük sorun, o panelin konsantrik çemberin tepesine binip onu aşağı itmesi ve ham https://www.youtu... linkiyle koca siyah butonların çemberin mimari zarafetini ezmesi.
+Benim hayalimdeki yapı şu:
+
+Çemberin üstünde hiçbir çekmece açılmasın. Çember her zaman sayfanın mutlak merkezi kalsın.
+  
+Çemberin hemen altında (süre seçicinin yanında) tek satırlık incecik bir Frekans Kapsülü dursun: örn. ◉ 40Hz GAMMA veya ♫ GECE TEKNOSU ↗.
+
+Üstüne dokunduğunda çemberi itmek yerine ekranın altından zarif bir Akustik Panel (Bottom Sheet) yükselsin ve iki şey sunsun:
+  
+Dahili Saf Frekanslar (İnternetsiz): Harici uygulamaya hiç çıkmadan telefonun gerçek zamanlı ürettiği 40Hz Gamma, 10Hz Alpha ve Derin Brown Noise — tek dokunuşla çemberin dönüşüyle birlikte arka planda fısıldasın.
+
+Kişisel İstasyonlar: Çirkin https://... adresi hiç gözükmesin; linki bir kez yapıştırıp adına "Hypnotic Set" de, listede sadece temiz istasyon adı olarak dursun.
+
+---
+
+## 4. Yol Haritası Kararı
+- [x] [YZ Entegrasyonu] YZ anlatısı ve entegrasyonu ileri bir faza ertelendi.
+
+---
+## Arşiv (Tamamlanan İlk Notlar)
++ Konsentrik çemberin BAŞLA'ya basınca animasyonu iyileştirilmeli
++ BAŞLA ile konsentrik çember animasyonları birlikte olmalı. [Immersion First!]
++ Lock-In ismi değişmeli. ("Enter Flow"?)("Immerse"?) -> BAŞLA/BEGIN oldu.
++ Frame sayfasında günden gelen izin kesme işareti olmaması lazım. (Kendisine özgü signature bir fontu olmalı)
++ Eksen(Beden/Zihin etc.) rezonans kadrajını derinleştirmemiz lazım. (Enerji akışı?, Pure chaotic colours?)
++ Görevlerin üzerine basılı tutunca ayarlanabilir özellikleri olmalı.
++ Direkt görevle lock-in arasında bir bağlantı kurulmalı. (Lock-in ile görev pair)

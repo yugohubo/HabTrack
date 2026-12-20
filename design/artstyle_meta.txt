@@ -1,0 +1,6 @@
+Art Style: Noir Kinetic Minimalism for HabTrack.
+Strict monochrome high-contrast palette: #050505 matte black canvas, #0D0D0D surfaces, 1px hairline borders (#242424 default, #FFFFFF active), pure #FFFFFF primary text, #888888 muted text. Zero chromatic accents, zero drop shadows, zero blur/glassmorphism.
+Visual motifs: abstract Swiss/architectural hairline grids, concentric precision rings for focus timers, vertical frequency bars for habit streaks and daily rhythm.
+Corners: sharp 2px–4px radius. Active/completed states use stark inverted white-on-black / black-on-white contrast.
+Typography: Inter or Space Grotesk for UI copy; JetBrains Mono for timers, telemetry, and uppercase micro-labels.
+Motion: crisp, disciplined mechanical transitions (150ms).
